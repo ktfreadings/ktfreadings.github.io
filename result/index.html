@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KTF Readings</title>
+<script>
+// Any unknown path (for example a reload of /result) goes back to the check. Only a known-looking
+// bias id is carried over; nothing else from the old URL is kept.
+(function () {
+  var b = new URLSearchParams(location.search).get("bias");
+  location.replace("/" + (b && /^[a-z0-9-]{1,40}$/.test(b) ? "?bias=" + b : ""));
+})();
+</script>
+<style>body{background:#07081a;color:#fff;font:16px system-ui,sans-serif;padding:40px 16px;text-align:center}a{color:#ff5fa8}</style>
+</head>
+<body><p><a href="/">Go to the free gunghap check</a></p></body>
+</html>
