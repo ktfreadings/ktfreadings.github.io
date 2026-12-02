@@ -223,7 +223,7 @@ footer .priv{display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;c
     </div>
     <div class="err" id="err"></div>
     <button class="btn" id="go" type="submit">Check our match</button>
-    <div class="hint">Nothing you enter leaves your device.</div>
+    <div class="hint">Your birth date never leaves your device.</div>
   </form>
 
   <section id="result" aria-live="polite">
@@ -268,7 +268,7 @@ footer .priv{display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;c
   </section>
 
   <footer>
-    <div class="priv"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2" stroke="#cfe" stroke-width="1.6" fill="none"/><rect x="3" y="7" width="10" height="7" rx="2" fill="#cfe"/></svg>Nothing you enter leaves your device. The check runs right here.</div>
+    <div class="priv"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2" stroke="#cfe" stroke-width="1.6" fill="none"/><rect x="3" y="7" width="10" height="7" rx="2" fill="#cfe"/></svg>The check runs in your browser, so your birth date stays on your device. We only count visits, anonymously and with no cookies.</div>
     <p>Unofficial fan-made check, just for fun. Imagined pairings, not claims about anyone's real relationships. Not affiliated with any artist or agency.</p>
     <p style="margin-top:8px">KTF Readings · <a href="https://ktfreadings.gumroad.com" rel="noopener">ktfreadings.gumroad.com</a> · @knowthyfuture</p>
   </footer>
@@ -446,8 +446,13 @@ function run(iso, idol) {
 
   $("result").classList.add("on");
   requestAnimationFrame(() => $("result").scrollIntoView({behavior: "smooth", block: "start"}));
-  history.replaceState(null, "", `?bias=${idol.id}`);
+  // One anonymous page view per finished check (Cloudflare counts route changes). The path is fixed and
+  // only the bias id rides along; the birth date never goes into the URL, query, hash or history state.
+  // The beacon skips a route change to the same URL, so a repeat check of the same bias gets a counter.
+  const to = `/result?bias=${idol.id}`;
+  history.pushState(null, "", location.pathname + location.search === to ? `${to}&again=${++again}` : to);
 }
+let again = 0;
 $("drawn").addEventListener("click", (e) => {
   const b = e.target.closest(".ichip"); if (!b || !last) return;
   $("bias").value = b.dataset.id; $("bias").dispatchEvent(new Event("change"));
@@ -556,5 +561,6 @@ $("ovClose").addEventListener("click", () => $("ov").classList.remove("on"));
 $("ov").addEventListener("click", (e) => { if (e.target === $("ov")) $("ov").classList.remove("on"); });
 })();
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "35e7b229282144df9530abd9c08168a9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
