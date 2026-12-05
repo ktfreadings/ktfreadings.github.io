@@ -153,6 +153,11 @@ select option,select optgroup{background:#12132b;color:#fff}
 .stamp .hangul{font-size:30px;letter-spacing:.06em}
 .stamp b{font-family:Blitarian;font-weight:900;font-size:10px;letter-spacing:.2em;margin-top:2px}
 .cert .foot{font-size:10.5px;color:#7a7c96;margin-top:12px}
+.cert.tap{cursor:pointer}
+.cert .taphint{display:block;margin-top:2px;font-size:12px;font-weight:600;color:#c2185b;text-decoration:underline;text-underline-offset:3px}
+.verdict .vbtn{margin-top:16px}
+.cta .lead{font-size:15px;font-weight:600;color:#fff;margin:0 0 10px}
+#result > .cta:first-child{margin:0 0 26px}
 
 /* CTA */
 .cta{margin-top:22px;border-radius:22px;padding:22px 18px 18px;background:radial-gradient(120% 90% at 0% 0%,rgba(255,95,168,.25),transparent 60%),radial-gradient(120% 90% at 100% 100%,rgba(92,120,255,.22),transparent 60%),rgba(255,255,255,.04);border:1px solid rgba(255,95,168,.4)}
@@ -399,10 +404,16 @@ function run(iso, idol) {
     $("altNote").textContent = `You were born near Ipchun (입춘), the day the new zodiac year begins. Your year animal depends on your birth time, and this check uses the ${you.year.animal}. With a different birth time it could be the ${you.yearAlt.animal}. The full reading uses your birth time to decide.`;
   } else $("altNote").hidden = true;
 
+  checks++;
+  // utm_term says which button was tapped: verdict (first screen), cert (locked certificate) or box (offer box).
+  const url = `${SHOP}?utm_source=minicheck&utm_medium=web&utm_campaign=readings-v3&utm_content=${rel.id}`;
+  const go = (t) => `${url}&utm_term=${t}`;
+
   $("verdict").innerHTML = `<span class="chip tone-${c.tone}">${esc(c.chip)} <span class="hangul">${c.ko}</span></span>
     <h2 class="raurus">${esc(c.h)}</h2><p>${esc(c.p)}</p>
     ${c.k ? `<p class="kquote">Korean folk saying: <span class="hangul">“${c.k}”</span> (${esc(c.ke)})</p>` : ""}
-    <p class="scope">This covers your year animals only. Your score out of 10 comes from the full check below.</p>`;
+    <p class="scope">This covers your year animals only. Your score out of 10 comes from the full check below.</p>
+    <a class="btn vbtn" href="${go("verdict")}" rel="noopener">Get my full marriage check</a>`;
 
   const L = you.day;
   $("love").style.setProperty("--m", `url(${img(L.animal)})`);
@@ -421,12 +432,19 @@ function run(iso, idol) {
       ${row(3, "Five elements", "▇▇▇ ▇▇▇▇▇▇▇ ▇▇▇▇▇ ▇▇▇")}
       ${row(4, "Families", "▇▇▇ ▇▇▇▇▇▇▇ ▇▇▇ ▇▇▇▇▇")}
     </div>
-    <div class="res"><div><div class="lbl" style="color:#5e6080">Your score</div><div class="score raurus">?.?<span>/10</span></div></div>
+    <div class="res"><div><div class="lbl" style="color:#5e6080">Your score</div><div class="score raurus">?.?<span>/10</span></div><span class="taphint">Tap to get your full score</span></div>
       <div class="stamp"><span class="hangul">합격?</span><b>PASSED?</b></div></div>
     <div class="foot">Unofficial fan check, for fun. An imagined pairing, not a claim about ${esc(idol.n)}'s real life.</div>`;
 
-  const url = `${SHOP}?utm_source=minicheck&utm_medium=web&utm_campaign=readings-v3&utm_content=${rel.id}`;
-  $("cta").innerHTML = `<div class="lbl">Your full marriage check</div>
+  const cert = $("cert");
+  cert.classList.add("tap"); cert.setAttribute("role", "link"); cert.tabIndex = 0;
+  cert.onclick = () => { location.href = go("cert"); };
+  cert.onkeydown = (e) => { if (e.key === "Enter") location.href = go("cert"); };
+
+  // From the second check on, the offer moves to the top of the result so it is seen first.
+  const cta = $("cta");
+  if (checks >= 2) $("result").prepend(cta); else $("result").querySelector(".actions").before(cta);
+  cta.innerHTML = `${checks >= 2 ? `<p class="lead">Checked a few idols? Get your full score with one of them.</p>` : ""}<div class="lbl">Your full marriage check</div>
     <h2 class="raurus">See if you'd pass with ${esc(obj(idol))}</h2>
     <ul>
       <li><span>A 10-page reading built from your full birth date and ${esc(idol.n)}'s</span></li>
@@ -435,7 +453,7 @@ function run(iso, idol) {
       <li><span>A stamped certificate, a phone wallpaper and a Stories card</span></li>
       <li><span>In your inbox within 48 hours, usually within 24</span></li>
     </ul>
-    <a class="btn" href="${url}" rel="noopener">Get my full check <span class="price">$10</span></a>
+    <a class="btn" href="${go("box")}" rel="noopener">Get my full check</a>
     <div class="hint">At checkout you'll add your birth date (and birth time, if you know it) and pick ${esc(idol.n)} again.</div>`;
 
   const harmony = new Set(E.harmonyBranches(you.year.branch));
@@ -452,7 +470,7 @@ function run(iso, idol) {
   const to = `/result?bias=${idol.id}`;
   history.pushState(null, "", location.pathname + location.search === to ? `${to}&again=${++again}` : to);
 }
-let again = 0;
+let again = 0, checks = 0;
 $("drawn").addEventListener("click", (e) => {
   const b = e.target.closest(".ichip"); if (!b || !last) return;
   $("bias").value = b.dataset.id; $("bias").dispatchEvent(new Event("change"));
