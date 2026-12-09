@@ -309,8 +309,9 @@ const LOCK = '<span class="lock"><svg viewBox="0 0 16 16"><path d="M4.5 7V5.2a3.
 // ---------- form ----------
 for (let d = 1; d <= 31; d++) $("d").add(new Option(d, d));
 MONTHS.forEach((m, i) => $("m").add(new Option(m, i + 1)));
-// 18+ only (Hassan 2026-11-30: no underage matching). The newest year offered is the one an 18-year-old can have.
-const NOW = new Date(), MAX_Y = NOW.getFullYear() - 18;
+// 18+ only (Hassan 2026-11-30: no underage matching). Years go down to age 13 (Hassan 2026-12-09) so the
+// check can count, anonymously, how many 13 to 17-year-olds try it; their dates are refused, never stored.
+const NOW = new Date(), MAX_Y = NOW.getFullYear() - 13;
 const isAdult = (y, m, d) => { const t = new Date(y + 18, m - 1, d); return t <= NOW; };
 for (let y = MAX_Y; y >= 1960; y--) $("y").add(new Option(y, y));
 const groups = [...new Set(IDOLS.map((i) => i.g))].sort((a, b) =>
@@ -341,7 +342,11 @@ $("form").addEventListener("submit", (ev) => {
   const err = (t) => { $("err").textContent = t; $("err").style.display = "block"; };
   if (!d || !m || !y) return err("Pick your full birth date first.");
   if (!validDate(y, m, d)) return err(`${MONTHS[m - 1]} ${y} only has ${new Date(Date.UTC(y, m, 0)).getUTCDate()} days. Check the day?`);
-  if (!isAdult(y, m, d)) return err("This check is for fans 18 and over.");
+  if (!isAdult(y, m, d)) {
+    // Teen-demand counter: one anonymous page view on a fixed path. No date, age or bias in the URL.
+    history.pushState(null, "", `/under-18?n=${++teen}`);
+    return err("This check is for fans 18 and over.");
+  }
   if (!b) return err("Pick your bias.");
   if (b === "__other") return err("Pick an idol from the list for the free check.");
   $("err").style.display = "none";
@@ -478,7 +483,7 @@ function run(iso, idol) {
   const to = `/result?bias=${idol.id}`;
   history.pushState(null, "", location.pathname + location.search === to ? `${to}&again=${++again}` : to);
 }
-let again = 0, checks = 0;
+let again = 0, checks = 0, teen = 0;
 $("drawn").addEventListener("click", (e) => {
   const b = e.target.closest(".ichip"); if (!b || !last) return;
   $("bias").value = b.dataset.id; $("bias").dispatchEvent(new Event("change"));
