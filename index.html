@@ -225,6 +225,7 @@ footer .priv{display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;c
     <div class="field">
       <label class="lbl" for="bias">Your bias</label>
       <select id="bias"><option value="">Pick your bias</option></select>
+      <div class="hint" id="other" hidden>The free check only knows the idols on this list. The paid full reading works for any K-pop idol aged 18 or over whose birth date we can confirm. <a href="https://ktfreadings.gumroad.com/l/you-and-your-bias?utm_source=minicheck&amp;utm_medium=web&amp;utm_campaign=readings-v3&amp;utm_term=unlisted" rel="noopener" style="color:#fff">See the full reading</a></div>
     </div>
     <div class="err" id="err"></div>
     <button class="btn" id="go" type="submit">Check our match</button>
@@ -248,7 +249,7 @@ footer .priv{display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;c
     <div class="love" id="love"></div>
 
     <div class="sec">
-      <div class="sec-h"><span class="lbl">The full check</span><span class="lbl">4 checks + your score</span></div>
+      <div class="sec-h"><span class="lbl">The full check</span><span class="lbl">3 questions, 1 score</span></div>
       <p style="font-size:14.5px;color:var(--body)">Your year animals are the quick check. Korean families also look at the month and the day each of you was born. That's where your score comes from.</p>
       <div class="cert" id="cert"></div>
     </div>
@@ -268,7 +269,7 @@ footer .priv{display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;c
     <ol>
       <li><div><b>Your birth date becomes pillars</b>Year, month and day each give you an animal and an element. Your year animal is the one most people know.</div></li>
       <li><div><b>Your birth day is your love pillar</b>The animal of your birth day is your love animal. Gunghap reads it first when it checks a couple.</div></li>
-      <li><div><b>Four checks, one score</b>Love animals, day elements, the five elements and your families. The full reading gives one score out of 10 and shows the reason for every point.</div></li>
+      <li><div><b>Three questions, one score</b>Would you fall for each other? Would living together work? Would you get through the fights and last? The full reading answers all three, gives you a score out of 10 and shows the reason for every point. Your five elements (wood, fire, earth, metal and water) come as a bonus.</div></li>
     </ol>
   </section>
 
@@ -320,7 +321,10 @@ for (const g of groups) {
   IDOLS.filter((i) => i.g === g).sort((a, b) => a.n.localeCompare(b.n)).forEach((i) => og.appendChild(new Option(`${i.n}  ·  ${i.ko}`, i.id)));
   $("bias").appendChild(og);
 }
+// Bias not on the list: the paid reading takes any idol with a verified birth date.
+$("bias").add(new Option("My bias isn't on this list", "__other"));
 $("bias").addEventListener("change", () => {
+  $("other").hidden = $("bias").value !== "__other";
   const i = byId[$("bias").value];
   $("heroBias").textContent = i ? i.ko : "최애";
   $("heroCap").textContent = i ? `You & ${i.n}, in Korean` : "You & your bias, in Korean";
@@ -339,6 +343,7 @@ $("form").addEventListener("submit", (ev) => {
   if (!validDate(y, m, d)) return err(`${MONTHS[m - 1]} ${y} only has ${new Date(Date.UTC(y, m, 0)).getUTCDate()} days. Check the day?`);
   if (!isAdult(y, m, d)) return err("This check is for fans 18 and over.");
   if (!b) return err("Pick your bias.");
+  if (b === "__other") return err("Pick an idol from the list for the free check.");
   $("err").style.display = "none";
   try { localStorage.setItem("ktf-mc", JSON.stringify({d, m, y})); } catch (e) {}
   run(`${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`, byId[b]);
@@ -412,8 +417,9 @@ function run(iso, idol) {
   $("verdict").innerHTML = `<span class="chip tone-${c.tone}">${esc(c.chip)} <span class="hangul">${c.ko}</span></span>
     <h2 class="raurus">${esc(c.h)}</h2><p>${esc(c.p)}</p>
     ${c.k ? `<p class="kquote">Korean folk saying: <span class="hangul">“${c.k}”</span> (${esc(c.ke)})</p>` : ""}
-    <p class="scope">This covers your year animals only. Your score out of 10 comes from the full check below.</p>
-    <a class="btn vbtn" href="${go("verdict")}" rel="noopener">Get my full marriage check</a>`;
+    <p class="scope">This free check looks at your year animals only. Your score out of 10 is in the full reading. It's paid, 10 pages long, and made for you and ${esc(idol.n)}.</p>
+    <a class="btn vbtn" href="${go("verdict")}" rel="noopener">See the full reading and price</a>
+    <div class="hint">Opens our Gumroad shop, with the price for your country.</div>`;
 
   const L = you.day;
   $("love").style.setProperty("--m", `url(${img(L.animal)})`);
@@ -429,8 +435,8 @@ function run(iso, idol) {
     <div class="ledger">
       ${row(1, "Love animals", `Your ${L.animal} and ${esc(idol.n)}'s ▇▇▇▇▇`)}
       ${row(2, "Day elements", "▇▇▇▇ and ▇▇▇▇▇ ▇▇▇▇")}
-      ${row(3, "Five elements", "▇▇▇ ▇▇▇▇▇▇▇ ▇▇▇▇▇ ▇▇▇")}
-      ${row(4, "Families", "▇▇▇ ▇▇▇▇▇▇▇ ▇▇▇ ▇▇▇▇▇")}
+      ${row(3, "Families", "▇▇▇ ▇▇▇▇▇▇▇ ▇▇▇ ▇▇▇▇▇")}
+      ${row("+", "Bonus · five elements", "▇▇▇ ▇▇▇▇▇▇▇ ▇▇▇▇▇ ▇▇▇")}
     </div>
     <div class="res"><div><div class="lbl" style="color:#5e6080">Your score</div><div class="score raurus">?.?<span>/10</span></div><span class="taphint">Tap to get your full score</span></div>
       <div class="stamp"><span class="hangul">합격?</span><b>PASSED?</b></div></div>
@@ -444,20 +450,22 @@ function run(iso, idol) {
   // From the second check on, the offer moves to the top of the result so it is seen first.
   const cta = $("cta");
   if (checks >= 2) $("result").prepend(cta); else $("result").querySelector(".actions").before(cta);
-  cta.innerHTML = `${checks >= 2 ? `<p class="lead">Checked a few idols? Get your full score with one of them.</p>` : ""}<div class="lbl">Your full marriage check</div>
+  cta.innerHTML = `${checks >= 2 ? `<p class="lead">Checked a few idols? Get your full score with one of them.</p>` : ""}<div class="lbl">The paid full reading</div>
     <h2 class="raurus">See if you'd pass with ${esc(obj(idol))}</h2>
     <ul>
       <li><span>A 10-page reading built from your full birth date and ${esc(idol.n)}'s</span></li>
       <li><span>Your score out of 10, with the reason for every point</span></li>
       <li><span>Your love animals, day elements, five elements and families, in plain words</span></li>
       <li><span>A stamped certificate, a phone wallpaper and a Stories card</span></li>
-      <li><span>In your inbox within 48 hours, usually within 24</span></li>
+      <li><span>Usually ready the same day, always within 48 hours</span></li>
     </ul>
-    <a class="btn" href="${go("box")}" rel="noopener">Get my full check</a>
-    <div class="hint">At checkout you'll add your birth date (and birth time, if you know it) and pick ${esc(idol.n)} again.</div>`;
+    <a class="btn" href="${go("box")}" rel="noopener">Get my full reading</a>
+    <div class="hint">Checkout asks for your birth date and your bias. You pay half now and half when your reading is ready.</div>`;
 
   const harmony = new Set(E.harmonyBranches(you.year.branch));
-  const drawn = IDOLS.filter((i) => i.id !== idol.id && harmony.has(E.chart(i.b, i.u == null ? 9 : i.u).year.branch));
+  // At most 10 chips, the bias's own group first, so the offer above isn't buried under a wall of names.
+  const drawn = IDOLS.filter((i) => i.id !== idol.id && harmony.has(E.chart(i.b, i.u == null ? 9 : i.u).year.branch))
+    .sort((a, b) => (b.g === idol.g) - (a.g === idol.g)).slice(0, 10);
   $("drawn").innerHTML = drawn.length ? `<div class="sec-h"><span class="lbl">Idols your ${esc(you.year.animal)} is drawn to</span><span class="lbl">${drawn.length}</span></div>
     <p>Their year animals make a harmony pair or a harmony group with yours. Tap a name to check them too.</p>
     <div class="chips">${drawn.map((i) => `<button type="button" class="ichip" data-id="${i.id}">${esc(i.n)} <span class="hangul">${i.ko}</span> <small>${esc(i.g === "actress" ? "actor" : i.g)}</small></button>`).join("")}</div>` : "";
