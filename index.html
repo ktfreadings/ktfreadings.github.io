@@ -83,6 +83,8 @@ select option,select optgroup{background:#12132b;color:#fff}
 .btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
 .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.25);box-shadow:none;font-size:17px;padding:13px 14px 11px}
 .hint{font-size:12.5px;color:var(--quiet);margin-top:10px;text-align:center}
+.hint b{color:#fff;font-weight:600}
+.cost{font-size:14.5px;color:var(--body);margin:14px 0 12px;text-align:center}.cost b{font-size:20px;color:#fff}
 .err{display:none;margin:-4px 0 12px;font-size:13px;color:#ffb3b3}
 
 /* result */
@@ -304,6 +306,8 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",
 const pos = (i) => i.p === "she" ? "her" : i.p === "they" ? "their" : "his";
 const obj = (i) => i.p === "she" ? "her" : i.p === "they" ? "them" : "him";
 const fmt = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MON3[m - 1]} ${y}`; };
+// The checkout field asks for the month in words ("9 May 1994"), so the hint shows the buyer's own date that way.
+const fmtLong = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 const LOCK = '<span class="lock"><svg viewBox="0 0 16 16"><path d="M4.5 7V5.2a3.5 3.5 0 0 1 7 0V7" stroke="#fff" stroke-width="1.6" fill="none"/><rect x="3" y="7" width="10" height="7" rx="2" fill="#fff"/></svg></span>';
 
 // ---------- form ----------
@@ -461,11 +465,12 @@ function run(iso, idol) {
       <li><span>A 10-page reading built from your full birth date and ${esc(idol.n)}'s</span></li>
       <li><span>Your score out of 10, with the reason for every point</span></li>
       <li><span>Your love animals, day elements, five elements and families, in plain words</span></li>
-      <li><span>A stamped certificate, a phone wallpaper and a Stories card</span></li>
+      <li><span>A stamped certificate, a phone wallpaper and two Stories cards</span></li>
       <li><span>Usually ready the same day, always within 48 hours</span></li>
     </ul>
+    <div class="cost"><b>$10</b>, or a little less in some countries. You pay half now and half when we send your reading.</div>
     <a class="btn" href="${go("box")}" rel="noopener">Get my full reading</a>
-    <div class="hint">Checkout asks for your birth date and your bias. You pay half now and half when your reading is ready.</div>`;
+    <div class="hint">Checkout asks again. Type your birth date as <b>${fmtLong(iso)}</b> and your bias as <b>${esc(idol.n)}${idol.g === "actress" ? "" : `, ${esc(idol.g)}`}</b>.</div>`;
 
   const harmony = new Set(E.harmonyBranches(you.year.branch));
   // At most 10 chips, the bias's own group first, so the offer above isn't buried under a wall of names.
