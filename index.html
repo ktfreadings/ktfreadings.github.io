@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Would You Pass Korea's Marriage Check With Your Bias? | Free K-pop Gunghap Check</title>
-<meta name="description" content="Free gunghap check: enter your birth date, pick your bias, and see your year animals side by side. Korea's marriage check, made for K-pop fans. Unofficial, fan-made, for fun.">
+<meta name="description" content="Free gunghap check: enter your birth date, pick your bias, and see your love animals side by side. Korea's marriage check, made for K-pop fans. Unofficial, fan-made, for fun.">
 <meta property="og:title" content="Would you pass Korea's marriage check with your bias?">
-<meta property="og:description" content="Free 10-second gunghap check for K-pop fans. Your year animals, your love animal, and what decides your score.">
+<meta property="og:description" content="Free 10-second gunghap check for K-pop fans. See your love animals and your first points out of 10.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ktfreadings.github.io/">
 <meta property="og:site_name" content="KTF Readings">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="A pink paper-cut pig and a blue paper-cut horse facing each other, with the question: Would you pass Korea's marriage check with your bias?">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Would you pass Korea's marriage check with your bias?">
-<meta name="twitter:description" content="Free 10-second gunghap check for K-pop fans. Your year animals, your love animal, and what decides your score.">
+<meta name="twitter:description" content="Free 10-second gunghap check for K-pop fans. See your love animals and your first points out of 10.">
 <meta name="twitter:image" content="https://ktfreadings.github.io/og.png">
 <meta name="theme-color" content="#07081a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307081a'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ff5fa8' font-family='sans-serif' font-weight='700'%3E%EA%B6%81%3C/text%3E%3C/svg%3E">
@@ -36,17 +36,13 @@
   --hangul:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%}
 body{font-family:Inter,system-ui,sans-serif;color:var(--text);background:#07081a;min-height:100vh;overflow-x:hidden;line-height:1.5}
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:
   radial-gradient(120% 60% at 20% 0%,#3a0f3f 0%,rgba(58,15,63,0) 60%),
   radial-gradient(90% 50% at 100% 30%,#0f2350 0%,rgba(15,35,80,0) 65%),
   linear-gradient(180deg,#0b0a22 0%,#0a0c1f 55%,#05060f 100%)}
-body::after{content:"";position:fixed;inset:-50% 0 0;z-index:-1;pointer-events:none;opacity:.18;
-  background:repeating-linear-gradient(103deg,transparent 0 22px,rgba(160,180,255,.22) 22px 23px,transparent 23px 61px);
-  animation:rain 1.6s linear infinite}
-@keyframes rain{to{transform:translate3d(-14px,60px,0)}}
-@media (prefers-reduced-motion:reduce){body::after{animation:none}*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .wrap{max-width:480px;margin:0 auto;padding:0 18px 40px}
 .top{display:flex;justify-content:space-between;align-items:center;padding:18px 0 0;font-family:Blitarian;font-weight:900;font-size:11px;letter-spacing:.18em}
 .top .wm{display:flex;align-items:center;gap:8px}
@@ -78,7 +74,7 @@ select{appearance:none;-webkit-appearance:none;width:100%;font:500 16px Inter,sa
 select:focus{border-color:var(--you);box-shadow:0 0 0 3px rgba(255,95,168,.25)}
 select option,select optgroup{background:#12132b;color:#fff}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:14px;cursor:pointer;font-family:Raurus,Impact,sans-serif;font-weight:800;text-transform:uppercase;font-size:22px;letter-spacing:.02em;padding:16px 18px 14px;color:#fff;text-decoration:none;
-  background:linear-gradient(135deg,#ff4f9a,#c2185b);box-shadow:0 10px 30px rgba(255,79,154,.35),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s,box-shadow .2s,opacity .2s}
+  background:linear-gradient(135deg,#ee3a86,#b8124f);box-shadow:0 10px 30px rgba(255,79,154,.35),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s,box-shadow .2s,opacity .2s}
 .btn:active{transform:scale(.98)}
 .btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
 .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.25);box-shadow:none;font-size:17px;padding:13px 14px 11px}
@@ -87,27 +83,54 @@ select option,select optgroup{background:#12132b;color:#fff}
 .cost{font-size:14.5px;color:var(--body);margin:14px 0 12px;text-align:center}.cost b{font-size:20px;color:#fff}
 .err{display:none;margin:-4px 0 12px;font-size:13px;color:#ffb3b3}
 
+.finder input{width:100%;font:500 16px Inter,sans-serif;color:#fff;background:rgba(7,8,26,.65) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23ffffff99' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='5.5'/%3E%3Cpath d='M12.2 12.2L16 16'/%3E%3C/svg%3E") no-repeat 13px center;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:13px 12px 13px 40px;outline:none;-webkit-appearance:none;appearance:none}
+.finder input::placeholder{color:rgba(255,255,255,.55)}
+.finder input::-webkit-search-cancel-button{display:none}
+.finder input:focus{border-color:var(--you);box-shadow:0 0 0 3px rgba(255,95,168,.25)}
+.gchips{display:flex;gap:7px;overflow-x:auto;margin:10px -18px 0;padding:0 18px 4px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 36px),transparent);mask:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 36px),transparent)}
+.gchips::-webkit-scrollbar{display:none}
+.gchips button{flex:none;min-height:44px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;border-radius:999px;padding:0 14px;font:500 13.5px Inter,sans-serif;cursor:pointer}
+.gchips button[aria-pressed=true]{background:#fff;color:#07081a;border-color:#fff}
+.blist{margin-top:10px;max-height:252px;overflow-y:auto;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(7,8,26,.6)}
+.blist:empty{display:none}
+.opt{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 14px;border:0;border-bottom:1px solid rgba(255,255,255,.07);background:none;color:#fff;text-align:left;font:500 15.5px Inter,sans-serif;cursor:pointer}
+.opt:last-child{border-bottom:0}
+.opt:hover,.opt.act{background:rgba(255,255,255,.09)}
+.opt .hangul{font-size:14px;color:#c9d8ff}
+.opt small{margin-left:auto;font-size:12px;color:var(--quiet);text-align:right}
+.miss{padding:14px;font-size:14px;color:var(--body)}
+.miss b{color:#fff}
+.miss .btn{margin:12px 0 8px}
+.miss small{display:block;font-size:12.5px;color:var(--quiet);margin-top:6px}
+.miss a{color:#fff}
+.picked{display:flex;align-items:center;gap:12px;border:1px solid rgba(143,180,255,.55);background:rgba(143,180,255,.1);border-radius:12px;padding:10px 8px 10px 14px}
+.picked[hidden],.finder[hidden]{display:none}
+.picked .hangul{font-size:22px}
+.picked .nm{flex:1;min-width:0;font-weight:600;font-size:15.5px;line-height:1.3}
+.picked .nm small{display:block;font-weight:400;font-size:12.5px;color:var(--quiet)}
+.picked button{min-height:44px;padding:0 12px;border:0;background:none;color:#fff;font:600 13.5px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
 /* result */
 #result{display:none;padding-top:30px}
 #result.on{display:block}
 .sec{margin-top:34px}
 .sec-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
-.pair-ko{font-size:46px;line-height:1.05;letter-spacing:.05em;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:nowrap;text-align:center}
+.pair-ko{font-size:34px;line-height:1.05;letter-spacing:.05em;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:nowrap;text-align:center}
 .pair-ko .x{font-family:Inter;font-weight:300;font-size:24px;opacity:.75}
 .pair-cap{text-align:center;margin-top:6px}
-.stage{position:relative;height:250px;margin:22px -6px 0;display:flex;justify-content:space-between;align-items:flex-end}
+.stage{position:relative;height:168px;margin:8px -6px 0;overflow-x:clip;display:flex;justify-content:space-between;align-items:flex-end}
 .beast{position:relative;width:48%;height:100%;display:flex;align-items:flex-end;justify-content:center}
 .beast .img{width:100%;height:92%;-webkit-mask:var(--m) center bottom/contain no-repeat;mask:var(--m) center bottom/contain no-repeat;background:var(--c);filter:drop-shadow(0 0 0 transparent)}
 .beast .halo{position:absolute;inset:auto 8% 2% 8%;height:70%;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.32;filter:blur(18px)}
 .beast.flip .img{transform:scaleX(-1)}
-.beast .reflect{position:absolute;left:0;right:0;bottom:-46px;height:46px;overflow:hidden;opacity:.16;pointer-events:none}
-.beast .reflect .img{height:250px;transform-origin:bottom;transform:scaleY(-1)}
+.beast .reflect{position:absolute;left:0;right:0;bottom:-26px;height:26px;overflow:hidden;opacity:.14;pointer-events:none;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+.beast .reflect .img{height:155px;transform-origin:bottom;transform:scaleY(-1)}
 .beast.flip .reflect .img{transform:scale(-1,-1)}
 .in-left{animation:inL .9s cubic-bezier(.2,.8,.2,1) both}
 .in-right{animation:inR .9s cubic-bezier(.2,.8,.2,1) both .08s}
 @keyframes inL{from{opacity:0;transform:translateX(-40px)}}
 @keyframes inR{from{opacity:0;transform:translateX(40px)}}
-.names{display:flex;justify-content:space-between;margin-top:54px;gap:14px}
+.names{display:flex;justify-content:space-between;margin-top:30px;gap:14px}
 .names>div{flex:1;min-width:0}
 .names>div:last-child{text-align:right}
 .names .big{font-size:24px;margin:3px 0 2px}
@@ -129,6 +152,39 @@ select option,select optgroup{background:#12132b;color:#fff}
 .love .big{font-size:26px;margin:2px 0 4px}
 .love p{font-size:13.5px;color:var(--body)}
 
+.q1h{font-size:clamp(24px,7.6vw,34px);margin:0;white-space:nowrap}
+.pts{display:flex;align-items:center;gap:14px}
+.pts .n{font-size:62px;line-height:.8;color:#fff}
+.pts .n span{font-size:26px;color:var(--quiet)}
+.pts .lbl{display:block;margin-bottom:7px}
+.verdict{margin-top:16px;padding:16px 16px 14px}.verdict h2{font-size:27px;margin:12px 0 6px}#result{padding-top:18px}
+.meter{margin-top:16px}
+.meter .bar{position:relative;height:12px;border-radius:99px;background:rgba(255,255,255,.1)}
+.meter .can{position:absolute;inset:0 auto 0 0;border-radius:99px;background:repeating-linear-gradient(120deg,rgba(255,95,168,.42) 0 5px,rgba(255,95,168,.14) 5px 10px)}
+.meter .now{position:absolute;inset:0 auto 0 0;min-width:12px;border-radius:99px;background:var(--you)}
+.meter .pass{position:absolute;left:50%;top:-5px;bottom:-5px;width:2px;background:#fff}
+.meter .keys{position:relative;display:flex;justify-content:space-between;margin-top:11px;font-size:12.5px;color:var(--body)}
+.meter .keys b{color:#fff}
+.meter .keys span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.verdict p.next{margin-top:10px}.verdict .vbtn{margin-top:12px}
+.row3{grid-template-columns:1fr 1.5fr 1.15fr}footer .priv svg{flex:none}
+.shots{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:2px 18px 12px;scroll-padding:18px;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shots button{flex:none;width:62%;max-width:290px;scroll-snap-align:start;border:0;padding:0;background:none;color:#fff;text-align:left;cursor:zoom-in;font:600 14px/1.35 Inter,sans-serif}
+.shots img{display:block;width:100%;aspect-ratio:9/16;border-radius:16px;border:1px solid rgba(255,255,255,.16);margin-bottom:10px}
+.sec>p.sub{font-size:14.5px;color:var(--body);margin-bottom:14px}
+.yr{background:var(--card);border:1px solid var(--edge);border-radius:20px;padding:18px}
+.yr .duo{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.yr .duo i{width:52px;height:52px;flex:none;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;background:var(--c)}
+.yr .duo div{flex:1;font-size:13.5px;color:var(--quiet)}
+.yr .duo b{display:block;color:#fff;font-size:15px}
+.yr h3{font-size:20px;margin:12px 0 6px}
+.yr p{font-size:14px;color:var(--body)}
+.shoplink{display:block;text-align:center;margin-top:12px;font-size:13.5px;color:#fff;padding:12px 8px;min-height:44px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hint a{color:#fff;display:inline-block;padding:12px 6px}
+.rng{color:var(--body)}.yr summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:15px;list-style:none}.yr summary::-webkit-details-marker{display:none}.yr summary::after{content:"+";font-size:22px;font-weight:400}.yr[open] summary::after{content:"\2212"}.yr[open] summary{margin-bottom:12px}
+
 /* locked ledger */
 .cert{margin-top:18px;background:#f6f3ea;color:#171a33;border-radius:16px;padding:18px 16px 16px;box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 0 6px rgba(255,255,255,.04);position:relative}
 .cert::before{content:"";position:absolute;inset:6px;border:1px solid rgba(23,26,51,.18);border-radius:11px;pointer-events:none}
@@ -145,18 +201,17 @@ select option,select optgroup{background:#12132b;color:#fff}
 .lrow .t .lbl{color:#5e6080;font-size:9.5px}
 .lrow .t div:last-child{font-size:14.5px;font-weight:500}
 .lrow .r{font-family:Raurus,Impact,sans-serif;font-weight:800;text-transform:uppercase;font-size:14px;color:#c2185b}
-.lrow.locked .t div:last-child{filter:blur(4.5px);user-select:none}
+.lrow .t div:last-child{color:#3b3e5c;font-size:13.5px}.lrow .t b{display:block;font-size:14.5px;font-weight:600;line-height:1.3}.lrow .hid{filter:blur(4px);user-select:none}.lrow .r.got{font-size:22px;color:#171a33}.lrow .r.got span{font-size:13px;color:#5e6080}
 .lock{display:inline-flex;width:28px;height:28px;border-radius:8px;background:#171a33;align-items:center;justify-content:center}
 .lock svg{width:14px;height:14px}
 .cert .res{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
-.cert .res .score{font-size:54px;color:#171a33;filter:blur(1.5px)}
+.cert .res .score{font-size:54px;color:#171a33}
 .cert .res .score span{font-size:22px;color:#5e6080}
-.stamp{width:112px;height:112px;border:4px dashed rgba(194,24,91,.55);border-radius:14px;transform:rotate(-8deg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(194,24,91,.6)}
+.stamp{width:112px;height:112px;border:4px dashed rgba(194,24,91,.85);border-radius:14px;transform:rotate(-8deg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#b3154f}
 .stamp .hangul{font-size:30px;letter-spacing:.06em}
 .stamp b{font-family:Blitarian;font-weight:900;font-size:10px;letter-spacing:.2em;margin-top:2px}
-.cert .foot{font-size:10.5px;color:#7a7c96;margin-top:12px}
-.cert.tap{cursor:pointer}
-.cert .taphint{display:block;margin-top:2px;font-size:12px;font-weight:600;color:#c2185b;text-decoration:underline;text-underline-offset:3px}
+.cert .foot{font-size:11.5px;color:#54567a;margin-top:12px}
+.cert .taphint{display:inline-block;padding:12px 0;font-size:13px;font-weight:600;color:#c2185b;text-decoration:underline;text-underline-offset:3px}
 .verdict .vbtn{margin-top:16px}
 .cta .lead{font-size:15px;font-weight:600;color:#fff;margin:0 0 10px}
 #result > .cta:first-child{margin:0 0 26px}
@@ -189,14 +244,14 @@ footer .priv{display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;c
 /* share overlay */
 .ov{position:fixed;inset:0;z-index:50;background:rgba(3,4,12,.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:14px}
 .ov.on{display:flex}
-.ov img{max-height:74vh;max-width:100%;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.ov .pan{max-width:100%;max-height:74vh;overflow:auto;border-radius:14px}.ov .pan.zoom img{max-height:none;max-width:none;width:810px}.ov img{display:block;max-height:74vh;max-width:100%;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .ov p{font-size:14px;color:var(--body);text-align:center}
 .ov .btn{max-width:260px}
 .busy{opacity:.6;pointer-events:none}
 @media (min-width:720px){
   .wrap{max-width:560px}
   .hero h1{font-size:54px}
-  .stage{height:300px}
+  .stage{height:230px}
 }
 </style>
 </head>
@@ -211,7 +266,7 @@ footer .priv{display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;c
     <div class="ko hangul"><span class="glow-you">나</span><span class="x">×</span><span class="glow-bias" id="heroBias">최애</span></div>
     <div class="lbl" id="heroCap">You &amp; your bias, in Korean</div>
     <h1 class="raurus">Would you pass <span class="neon-pink">Korea's marriage check</span> with your bias?</h1>
-    <p>Gunghap (궁합) is the check Korean families have used before weddings for centuries. Many people still try it for fun. Start with the easy part: your year animals.</p>
+    <p>Gunghap (궁합) is the check Korean families have used before weddings for centuries. Many people still try it for fun. Question 1 is free: would you two fall for each other?</p>
     <div class="free"><i></i>FREE · 10 SECONDS · NO SIGN-UP</div>
   </section>
 
@@ -225,35 +280,46 @@ footer .priv{display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;c
       </div>
     </div>
     <div class="field">
-      <label class="lbl" for="bias">Your bias</label>
-      <select id="bias"><option value="">Pick your bias</option></select>
-      <div class="hint" id="other" hidden>The free check only knows the idols on this list. The paid full reading works for any K-pop idol aged 18 or over whose birth date we can confirm. <a href="https://ktfreadings.gumroad.com/l/you-and-your-bias?utm_source=minicheck&amp;utm_medium=web&amp;utm_campaign=readings-v3&amp;utm_term=unlisted" rel="noopener" style="color:#fff">See the full reading</a></div>
+      <label class="lbl" for="biasQ">Your bias</label>
+      <input type="hidden" id="bias">
+      <div class="picked" id="picked" hidden></div>
+      <div class="finder" id="finder">
+        <input id="biasQ" type="search" placeholder="Type a name or group" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" role="combobox" aria-expanded="false" aria-controls="blist" aria-autocomplete="list">
+        <div class="gchips" id="gchips" role="group" aria-label="Groups"></div>
+        <div class="blist" id="blist" role="listbox" aria-label="Idols"></div>
+        <div class="blist" id="miss"></div>
+        <span class="sr" id="found" role="status"></span>
+      </div>
     </div>
-    <div class="err" id="err"></div>
-    <button class="btn" id="go" type="submit">Check our match</button>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" id="go" type="submit" disabled>Check our match</button>
     <div class="hint">Your birth date never leaves your device.</div>
   </form>
 
   <section id="result" aria-live="polite">
-    <div class="sec-h"><span class="lbl">Your year animals</span><span class="lbl hangul">띠궁합</span></div>
-    <div class="pair-ko hangul"><span class="glow-you">나</span><span class="x">×</span><span class="glow-bias" id="rKo"></span></div>
-    <div class="lbl pair-cap" id="rCap"></div>
-
+    <div class="sec-h"><span class="lbl">Question 1 of 3</span><span class="lbl" style="color:var(--gold)">Free</span></div>
+    <h2 class="raurus q1h">Would you fall for each other?</h2>
     <div class="stage" id="stage"></div>
     <div class="names">
-      <div><div class="lbl">Your year animal</div><div class="big raurus" id="yourYear" style="color:var(--you)"></div><small id="yourYearSub"></small></div>
-      <div><div class="lbl" id="biasYearLbl"></div><div class="big raurus" id="biasYear" style="color:var(--bias)"></div><small id="biasYearSub"></small></div>
+      <div><div class="lbl">Your love animal</div><div class="big raurus" id="yourLove" style="color:var(--you)"></div></div>
+      <div><div class="lbl" id="biasLbl"></div><div class="big raurus" id="biasLove" style="color:var(--bias)"></div></div>
     </div>
-    <div class="alt-note" id="altNote" hidden></div>
-
     <div class="verdict" id="verdict"></div>
 
-    <div class="love" id="love"></div>
+    <div class="sec">
+      <div class="sec-h"><span class="lbl">Your certificate so far</span><span class="lbl">1 of 3 filled in</span></div>
+      <div class="cert" id="cert" style="margin-top:0"></div>
+    </div>
 
     <div class="sec">
-      <div class="sec-h"><span class="lbl">The full check</span><span class="lbl">3 questions, 1 score</span></div>
-      <p style="font-size:14.5px;color:var(--body)">Your year animals are the quick check. Korean families also look at the month and the day each of you was born. That's where your score comes from.</p>
-      <div class="cert" id="cert"></div>
+      <div class="sec-h"><span class="lbl">Look inside a full reading</span><span class="lbl">Swipe</span></div>
+      <p class="sub">These are real pages from a sample reading. Sara is a made-up buyer. Yours is written for you and your bias.</p>
+      <div class="shots" id="shots" tabindex="-1">
+        <button type="button" data-s="result"><img src="samples/result.webp" alt="Sample certificate: Sara and Jungkook passed, with sparks, 5.0 out of 10" loading="lazy">Your score, with a reason for every point</button>
+        <button type="button" data-s="answers"><img src="samples/answers.webp" alt="Sample page of quick answers, such as who would say I love you first" loading="lazy">Who'd say I love you first?</button>
+        <button type="button" data-s="met"><img src="samples/met.webp" alt="Sample page imagining how the two would meet, their first date and their one fight" loading="lazy">Your first date, and your one fight</button>
+        <button type="button" data-s="families"><img src="samples/families.webp" alt="Sample page comparing the two families' animals" loading="lazy">How your families would get along</button>
+      </div>
     </div>
 
     <div class="cta" id="cta"></div>
@@ -262,6 +328,9 @@ footer .priv{display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;c
       <button class="btn ghost" id="save" type="button">Save my card</button>
       <button class="btn ghost" id="again" type="button">Try another bias</button>
     </div>
+
+    <div class="sec"><div class="sec-h"><span class="lbl">Extra: your year animals</span><span class="lbl hangul">띠궁합</span></div><details class="yr"><summary>See what your year animals say</summary><div id="yr"></div></details></div>
+    <div class="alt-note" id="altNote" hidden></div>
 
     <div class="sec drawn" id="drawn"></div>
   </section>
@@ -276,15 +345,15 @@ footer .priv{display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;c
   </section>
 
   <footer>
-    <div class="priv"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2" stroke="#cfe" stroke-width="1.6" fill="none"/><rect x="3" y="7" width="10" height="7" rx="2" fill="#cfe"/></svg>The check runs in your browser, so your birth date stays on your device. We only count visits, anonymously and with no cookies.</div>
+    <div class="priv"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2" stroke="#cfe" stroke-width="1.6" fill="none"/><rect x="3" y="7" width="10" height="7" rx="2" fill="#cfe"/></svg>The check runs in your browser, so your birth date stays on your device. We only count visits, anonymously and with no cookies. If you go on to the paid reading, the link carries your bias and your Question 1 result, never your birth date.</div>
     <p>Unofficial fan-made check, just for fun. Imagined pairings, not claims about anyone's real relationships. Not affiliated with any artist or agency.</p>
     <p style="margin-top:8px">KTF Readings · <a href="https://ktfreadings.gumroad.com" rel="noopener">ktfreadings.gumroad.com</a> · @knowthyfuture</p>
   </footer>
 </div>
 
-<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Your result card">
-  <img id="ovImg" alt="Your gunghap result card">
-  <p>Press and hold the card to save it, then share it to your Story.</p>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovTxt">
+  <div class="pan" id="ovPan"><img id="ovImg" alt=""></div>
+  <p id="ovTxt"></p>
   <button class="btn ghost" id="ovClose" type="button">Close</button>
 </div>
 
@@ -293,6 +362,8 @@ footer .priv{display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;c
 <script>
 (() => {
 const $ = (id) => document.getElementById(id);
+if (!window.IDOLS || !window.KTF) { $("err").textContent = "The check didn't load. Refresh the page to try again."; $("err").style.display = "block"; return; }
+const calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth";
 const SHOP = "https://ktfreadings.gumroad.com/l/you-and-your-bias";
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const MON3 = MONTHS.map((m) => m.slice(0, 3));
@@ -301,6 +372,7 @@ const YOU = "#ff5fa8", BIAS = "#8fb4ff";
 const FACES_RIGHT = new Set(["Tiger","Rabbit","Snake","Horse","Goat","Pig"]);
 const img = (animal) => `img/${animal.toLowerCase()}.webp`;
 const IDOLS = window.IDOLS, E = window.KTF;
+let last = null;
 const byId = Object.fromEntries(IDOLS.map((i) => [i.id, i]));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pos = (i) => i.p === "she" ? "her" : i.p === "they" ? "their" : "his";
@@ -318,43 +390,115 @@ MONTHS.forEach((m, i) => $("m").add(new Option(m, i + 1)));
 const NOW = new Date(), MAX_Y = NOW.getFullYear() - 13;
 const isAdult = (y, m, d) => { const t = new Date(y + 18, m - 1, d); return t <= NOW; };
 for (let y = MAX_Y; y >= 1960; y--) $("y").add(new Option(y, y));
-const groups = [...new Set(IDOLS.map((i) => i.g))].sort((a, b) =>
-  (a === "BTS" ? -1 : b === "BTS" ? 1 : 0) || a.localeCompare(b, "en", {sensitivity: "base"}));
 const LABEL = {actress: "Actors", soloist: "Soloists"};
-for (const g of groups) {
-  const og = document.createElement("optgroup"); og.label = LABEL[g] || g;
-  IDOLS.filter((i) => i.g === g).sort((a, b) => a.n.localeCompare(b.n)).forEach((i) => og.appendChild(new Option(`${i.n}  ·  ${i.ko}`, i.id)));
-  $("bias").appendChild(og);
+const one = (g) => g === "actress" ? "actor" : g === "soloist" ? "soloist" : g;
+const NICK = {"Stray Kids": "skz straykids 스트레이키즈 스키즈", SEVENTEEN: "svt 17 세븐틴", TXT: "tomorrow x together tubatu 투모로우바이투게더 투바투", ZEROBASEONE: "zb1 zerobase 제로베이스원", ENHYPEN: "enha 엔하이픈", "i-dle": "gidle g-idle", "LE SSERAFIM": "lesserafim lsf fimmie 르세라핌", "ALPHA DRIVE ONE": "ald1", BOYNEXTDOOR: "bnd bonedo 보이넥스트도어 보넥도", BLACKPINK: "bp 블랙핑크 블핑", BTS: "bangtan 방탄소년단 방탄", NCT: "엔시티", "Red Velvet": "rv 레드벨벳", "&TEAM": "andteam and team 앤팀", ATEEZ: "에이티즈", aespa: "에스파", IVE: "아이브", ITZY: "있지", RIIZE: "라이즈", ILLIT: "아일릿", GOT7: "갓세븐"};
+const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC").replace(/[^\p{L}\p{N}]/gu, "");
+const count = (g) => IDOLS.filter((i) => i.g === g).length;
+const last2 = (g) => LABEL[g] ? 1 : 0;
+const groups = [...new Set(IDOLS.map((i) => i.g))].sort((a, b) => (b === "BTS") - (a === "BTS") || last2(a) - last2(b) || count(b) - count(a) || a.localeCompare(b));
+const INDEX = IDOLS.map((i) => ({i, names: [i.n, i.ko, ...(i.a || "").split("|")].flatMap((n) => [n, ...n.split(/[ -]/)]).map(norm).filter(Boolean),
+  groups: [i.g, i.f || "", LABEL[i.g] || "", ...[i.g, i.f].map((g) => NICK[g] || ""), i.t || ""].flatMap((x) => [x, ...x.split(" ")]).map(norm).filter(Boolean)}));
+const inGroup = (g) => IDOLS.filter((i) => i.g === g || i.f === g).sort((a, b) => (a.g !== g) - (b.g !== g) || a.n.localeCompare(b.n));
+function search(text) {
+  const t = norm(text); if (!t) return [];
+  // "nct jaehyun" or "jaehyun nct": every word has to match a name or a group.
+  const words = text.split(/\s+/).map(norm).filter(Boolean);
+  const score = (x) => norm(x.i.n) === t || norm(x.i.ko) === t ? -1 : x.names.includes(t) ? 0 : x.names.some((n) => n.startsWith(t)) ? 1 : x.groups.includes(t) ? 2 : x.groups.some((n) => n.startsWith(t)) ? 3
+    : words.length > 1 && words.every((w) => [...x.names, ...x.groups].some((n) => n.startsWith(w))) ? 4 : t.length > 2 && x.names.some((n) => n.includes(t)) ? 5 : 9;
+  // Enter may only pick for the fan when one idol clearly owns the name: "Jaehyun" and "Jisung" are shared.
+  const owners = INDEX.filter((x) => x.names.includes(t)).length;
+  search.sure = owners === 1;
+  return INDEX.map((x) => [score(x), x.i]).filter((x) => x[0] < 9).sort((a, b) => a[0] - b[0] || !!a[1].f - !!b[1].f || a[1].n.localeCompare(b[1].n)).map((x) => x[1]);
 }
-// Bias not on the list: the paid reading takes any idol with a verified birth date.
-$("bias").add(new Option("My bias isn't on this list", "__other"));
-$("bias").addEventListener("change", () => {
-  $("other").hidden = $("bias").value !== "__other";
-  const i = byId[$("bias").value];
-  $("heroBias").textContent = i ? i.ko : "최애";
-  $("heroCap").textContent = i ? `You & ${i.n}, in Korean` : "You & your bias, in Korean";
+// Spelling slips: names within one or two letters. Always offered, never picked for the fan.
+function near(text) {
+  const t = norm(text); if (t.length < 5) return [];
+  const dist = (a, b) => { let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = q; } return p[b.length]; };
+  return INDEX.map((x) => [Math.min(...x.names.filter((n) => n.length > 3 && n[0] === t[0]).map((n) => dist(t, n)), 9), x.i]).filter((x) => x[0] <= (t.length > 5 ? 2 : 1)).sort((a, b) => a[0] - b[0]).slice(0, 4).map((x) => x[1]);
+}
+let act = -1;
+const optHtml = (i, k) => `<button type="button" class="opt" role="option" id="opt${k}" tabindex="-1" aria-selected="false" data-id="${i.id}">${esc(i.n)} <span class="hangul">${i.ko}</span><small>${esc(one(i.g))}${i.f ? `, formerly ${esc(i.f)}` : ""}</small></button>`;
+function showList(list, say) {
+  $("miss").innerHTML = ""; $("found").textContent = say !== undefined ? say : list.length ? `${list.length} ${list.length === 1 ? "idol" : "idols"} found` : "";
+  act = -1; $("biasQ").removeAttribute("aria-activedescendant");
+  $("blist").innerHTML = list.map(optHtml).join(""); $("blist").scrollTop = 0;
+  $("biasQ").setAttribute("aria-expanded", String(list.length > 0));
+}
+function pressChip(g) { for (const b of $("gchips").children) b.setAttribute("aria-pressed", String(b.dataset.g === g)); }
+$("gchips").innerHTML = groups.map((g) => `<button type="button" data-g="${esc(g)}" aria-pressed="false">${esc(LABEL[g] || g)}</button>`).join("");
+$("gchips").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const off = b.getAttribute("aria-pressed") === "true";
+  $("biasQ").value = ""; pressChip(off ? null : b.dataset.g); showList(off ? [] : inGroup(b.dataset.g));
+  if (!off && e.detail === 0) $("biasQ").focus(); // keyboard: arrow keys work straight away
 });
+$("biasQ").addEventListener("input", () => {
+  pressChip(null);
+  const text = $("biasQ").value.trim(), list = search(text);
+  if (list.length || !norm(text)) return showList(list);
+  const close = near(text);
+  showList(close, close.length ? `No exact match. Did you mean ${close.map((i) => i.n).join(" or ")}?` : "Not in the free check yet");
+  search.sure = false;
+  $("miss").innerHTML = `<div class="miss">${close.length ? `No exact match for <b>${esc(text.slice(0, 40))}</b>. Did you mean one of these?` : `<b>${esc(text.slice(0, 40))}</b> isn't in the free check yet.`}
+    <small>The <a href="${SHOP}?utm_source=minicheck&utm_medium=web&utm_campaign=free-check-v2&utm_term=unlisted" rel="noopener">paid reading</a> works for any K-pop idol aged 18 or over whose birth date we can confirm.</small></div>`;
+});
+// Any change of date or bias takes the old result, its buy links and its card away.
+function clearResult() { last = null; $("result").classList.remove("on"); }
+for (const id of ["d", "m", "y"]) $(id).addEventListener("change", clearResult);
+function choose(id) {
+  const i = byId[id]; if (!i) return;
+  clearResult();
+  $("bias").value = id; $("err").style.display = "none";
+  $("picked").innerHTML = `<span class="hangul glow-bias">${i.ko}</span><span class="nm">${esc(i.n)}<small>${esc(one(i.g))}</small></span><button type="button" id="change">Change</button>`;
+  $("picked").hidden = false; $("finder").hidden = true;
+  $("biasQ").value = ""; pressChip(null); showList([]);
+  $("heroBias").textContent = i.ko; $("heroCap").textContent = `You & ${i.n}, in Korean`;
+}
+function reopen(focus) {
+  clearResult();
+  $("bias").value = ""; $("picked").hidden = true; $("finder").hidden = false;
+  $("heroBias").textContent = "최애"; $("heroCap").textContent = "You & your bias, in Korean";
+  if (focus) $("biasQ").focus();
+}
+$("picked").addEventListener("click", (e) => { if (e.target.id === "change") reopen(true); });
+$("blist").addEventListener("click", (e) => {
+  const o = e.target.closest(".opt"); if (o) { choose(o.dataset.id); $("change").focus({preventScroll: true}); return; }
+});
+$("biasQ").addEventListener("keydown", (e) => {
+  const o = [...$("blist").querySelectorAll(".opt")];
+  if (e.key === "Enter") { e.preventDefault(); if (o.length && (act >= 0 || o.length === 1 && !$("miss").innerHTML || search.sure)) { choose(o[Math.max(act, 0)].dataset.id); $("change").focus({preventScroll: true}); } else if (o.length) $("found").textContent = "More than one idol matches. Use the arrow keys or tap to choose."; }
+  else if (e.key === "Escape") { $("biasQ").value = ""; pressChip(null); showList([]); }
+  else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && o.length) {
+    e.preventDefault(); act = (act + (e.key === "ArrowDown" ? 1 : -1) + o.length) % o.length;
+    o.forEach((x, k) => { x.classList.toggle("act", k === act); x.setAttribute("aria-selected", String(k === act)); });
+    o[act].scrollIntoView({block: "nearest"}); $("biasQ").setAttribute("aria-activedescendant", o[act].id);
+  }
+});
+const route = (to) => { try { history.pushState(null, "", to); } catch (e) {} };
 const q = new URLSearchParams(location.search);
-if (q.get("bias") && byId[q.get("bias")]) { $("bias").value = q.get("bias"); $("bias").dispatchEvent(new Event("change")); }
-try { const s = JSON.parse(localStorage.getItem("ktf-mc") || "null"); if (s) { $("d").value = s.d; $("m").value = s.m; $("y").value = s.y; } } catch (e) {}
+if (byId[q.get("bias")]) choose(q.get("bias"));
+// Back and forward: show the bias in the address and no result, so the page and the address always agree.
+addEventListener("popstate", () => { const id = new URLSearchParams(location.search).get("bias"); if (byId[id]) choose(id); else reopen(false); });
+try { localStorage.removeItem("ktf-mc"); const s = JSON.parse(sessionStorage.getItem("ktf-mc") || "null"); if (s) { $("d").value = s.d; $("m").value = s.m; $("y").value = s.y; } } catch (e) {}
 
 function validDate(y, m, d) { const t = new Date(Date.UTC(y, m - 1, d)); return t.getUTCMonth() === m - 1 && t.getUTCDate() === d; }
 
 $("form").addEventListener("submit", (ev) => {
   ev.preventDefault();
   const d = +$("d").value, m = +$("m").value, y = +$("y").value, b = $("bias").value;
+  clearResult();
   const err = (t) => { $("err").textContent = t; $("err").style.display = "block"; };
   if (!d || !m || !y) return err("Pick your full birth date first.");
   if (!validDate(y, m, d)) return err(`${MONTHS[m - 1]} ${y} only has ${new Date(Date.UTC(y, m, 0)).getUTCDate()} days. Check the day?`);
   if (!isAdult(y, m, d)) {
     // Teen-demand counter: one anonymous page view on a fixed path. No date, age or bias in the URL.
-    history.pushState(null, "", `/under-18?n=${++teen}`);
+    route(`/under-18?n=${++teen}`);
     return err("This check is for fans 18 and over.");
   }
-  if (!b) return err("Pick your bias.");
-  if (b === "__other") return err("Pick an idol from the list for the free check.");
+  if (!b) { err("Type your bias's name, then tap it in the list."); $("biasQ").focus(); return; }
   $("err").style.display = "none";
-  try { localStorage.setItem("ktf-mc", JSON.stringify({d, m, y})); } catch (e) {}
+  try { sessionStorage.setItem("ktf-mc", JSON.stringify({d, m, y})); } catch (e) {}
   run(`${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`, byId[b]);
 });
 
@@ -363,7 +507,7 @@ const GROUP_NAMES = (g) => [...g].map((b) => E.ANIMALS[E.BRANCHES.indexOf(b)]);
 function relationCopy(rel, all, you, bias) {
   const yA = you.year.animal, bA = bias.year.animal;
   const tail = "It's a caution, not your final answer.";
-  const fam = "This pair comes from your birth years, so it shows how your two families would get along.";
+  const fam = "Birth years stand for the family line, so read it as one small clue about your two families. It doesn't change your score.";
   switch (rel.id) {
     case "six": return {tone: "good", chip: "Drawn together", ko: "육합", h: "One of the six harmony pairs",
       p: `Gunghap pairs the twelve animals into six harmony pairs, and the ${yA} and the ${bA} are one of them. A harmony pair means two people who are drawn to each other. ${fam}`};
@@ -371,9 +515,9 @@ function relationCopy(rel, all, you, bias) {
       return {tone: "good", chip: "Same team", ko: "반합", h: `The ${a}, ${b2} and ${c} team`,
       p: `The ${yA} and the ${bA} belong to the same harmony group of three animals. Gunghap reads you two as a natural team that wants the same things. It's a lighter good sign than a harmony pair. ${fam}`}; }
     case "clash": return {tone: "tense", chip: "Clash", ko: "충", h: "Opposite animals",
-      p: `The ${yA} and the ${bA} sit opposite each other on the zodiac wheel. That's called a clash, and families checking gunghap usually try to avoid one. Here it's about your families: two homes that do things at a different pace, so both sides would need patience. ${tail}`};
+      p: `The ${yA} and the ${bA} sit opposite each other on the zodiac wheel. That's called a clash, and families checking gunghap usually try to avoid one. From birth years, it's one small clue about your families: two homes that do things at a different pace. ${tail}`};
     case "wonjin": return {tone: "tense", chip: "Love-hate pair", ko: "원진", h: "Annoyed together, missed apart",
-      p: `The ${yA} and the ${bA} are a wonjin (원진) pair, one of the matches Korean families look at with extra care. When you're together, you'd annoy each other. When you're apart, you'd miss each other. The same goes for how your families get along. ${tail}`,
+      p: `The ${yA} and the ${bA} are a wonjin (원진) pair, one of the matches Korean families look at with extra care. The old saying is about people who annoy each other together and miss each other apart. From birth years, it's one small clue about your two families. ${tail}`,
       k: "함께 있으면 미워지고 헤어져 있으면 그리워지는 사이", ke: "a pair who get annoyed when together and miss each other when apart"};
     case "punish": return {tone: "mid", chip: "Friction over rules", ko: "형", h: "A tense pair",
       p: `Gunghap reads the ${yA} and the ${bA} as a tense pair (형). Here it means your two families might argue about rules and about how fast to do things. ${fam} ${tail}`};
@@ -381,14 +525,42 @@ function relationCopy(rel, all, you, bias) {
       p: `The ${yA} and the ${bA} are one of the milder tense pairs: small everyday arguments that don't decide anything on their own. ${fam}`};
     case "same": { const self = all.some((r) => r.id === "self");
       return {tone: self ? "mid" : "open", chip: "Mirror", ko: "동지", h: yA === "Ox" ? "Two Oxen" : `Two ${yA}s`,
-      p: `The same year animal is read as a mirror: two people who understand each other easily.` + (self ? ` Gunghap also marks two ${yA}s as a self-punishment pair (자형). In plain words, you share the same strong habits, so you could both take the same thing too far.` : "") + ` ${fam}`}; }
+      p: `The same year animal is read as a mirror: two people who understand each other easily.` + (self ? ` You also share the same strong habits, so you could both take the same thing too far.` : "") + ` ${fam}`}; }
     default: return {tone: "open", chip: "Open", ko: "무관", h: "Neither a harmony nor a clash",
       p: `The ${yA} and the ${bA} are neither a harmony pair nor a clash. Gunghap leaves this pair open, so the full check decides how well you match.`};
   }
 }
 
+// Question 1, love animals (day branches). Same rule as the paid reading (saju.mjs gunghapScore):
+// 0 = a clash or a love-hate pair, 2 = one of the six harmony pairs, 1 = anything else.
+const q1Points = (all) => all.some((r) => r.id === "clash" || r.id === "wonjin") ? 0 : all.some((r) => r.id === "six") ? 2 : 1;
+// The range of totals the paid rules allow after each Question 1 score (a clash or love-hate pair also caps
+// Question 3 at 1). It is a limit for any pair, not a promise about this one, and the copy has to say so.
+const BEST = ["5.0", "8.3", "10"], SOFAR = ["0", "1.7", "3.3"], LOW = ["0", "1.7", "5.0"]; // 2 of 2: a harmony pair's day stems can never clash, so Question 2 gives at least 1
+const EL_LINE = {Wood: "growth and new starts", Fire: "warmth, energy and being seen", Earth: "steadiness, home and keeping things together", Metal: "clear choices, rules and keeping promises", Water: "feelings, deep thinking and going with the flow"};
+function loveCopy(rel, all, a, b, name) {
+  const pair = `Your ${a} and ${name}'s ${b}`;
+  switch (rel.id) {
+    case "six": return {tone: "good", chip: "Harmony pair", ko: "육합", h: "Drawn to each other", row: "one of the six harmony pairs",
+      p: `${pair} are one of gunghap's six harmony pairs. It reads you two as drawn together, and as an easy fit at home.`};
+    case "half": { const [x, y, z] = GROUP_NAMES(rel.group); return {tone: "good", chip: "Same team", ko: "반합", h: "You'd want the same things", row: "on the same team",
+      p: `${pair} are on the same team of three animals: the ${x}, ${y} and ${z}. Gunghap reads you as a natural team. It's lighter than a harmony pair, so it earns 1 point.`}; }
+    case "same": { const self = all.some((r) => r.id === "self"); return {tone: self ? "mid" : "open", chip: "Mirror", ko: "동지", h: "Two of a kind", row: "the same animal",
+      p: `You both have the ${a}. Gunghap reads that as a mirror: two people who understand each other easily.${self ? " You'd also share the same strong habits, so you could both take the same thing too far." : ""}`}; }
+    case "clash": return {tone: "tense", chip: "Clash", ko: "충", h: "Two different rhythms", row: "a clash",
+      p: `${pair} sit opposite each other, and gunghap calls that a clash. You'd live at different speeds at home, so you'd both need patience. It's a caution, not your final answer.`};
+    case "wonjin": return {tone: "tense", chip: "Love-hate pair", ko: "원진", h: "Annoyed together, missed apart", row: "a love-hate pair",
+      p: `${pair} are a love-hate pair (원진). Together, you'd get on each other's nerves. Apart, you'd miss each other. It's a caution, not your final answer.`};
+    case "punish": return {tone: "mid", chip: "Tense pair", ko: "형", h: "You'd argue over the rules", row: "a tense pair",
+      p: `${pair} are a tense pair. You two might argue about rules and how fast to do things. It still earns 1 point.`};
+    case "harm": return {tone: "mid", chip: "Small friction", ko: "해", h: "Small everyday friction", row: "a small friction pair",
+      p: `${pair} are one of the milder tense pairs. Gunghap reads it as small everyday friction, not a deal-breaker.`};
+    default: return {tone: "open", chip: "Open", ko: "무관", h: "Too close to call", row: "neither a match nor a clash",
+      p: `${pair} don't match and don't clash. Nothing pulls you together here and nothing pushes you apart, so the next two questions decide it.`};
+  }
+}
+
 // ---------- render ----------
-let last = null;
 function beast(animal, color, side, delay) {
   const faceRight = FACES_RIGHT.has(animal);
   const flip = side === "left" ? !faceRight : faceRight;
@@ -396,107 +568,107 @@ function beast(animal, color, side, delay) {
     <div class="halo"></div><div class="img" role="img" aria-label="${animal}"></div>
     <div class="reflect"><div class="img"></div></div></div>`;
 }
+$("shots").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  $("ovImg").src = `samples/${b.dataset.s}.webp`; $("ovImg").alt = b.querySelector("img").alt;
+  openOv("Sample reading for a made-up buyer. Tap the page to zoom in.");
+});
 function run(iso, idol) {
   const you = E.chart(iso, null);
   const bias = E.chart(idol.b, idol.u == null ? 9 : idol.u);
   const all = E.branchRelations(you.year.branch, bias.year.branch);
   const rel = E.lead(all);
   const c = relationCopy(rel, all, you, bias);
-  last = {iso, idol, you, bias, rel, c};
+  const dAll = E.branchRelations(you.day.branch, bias.day.branch), dRel = E.lead(dAll), pts = q1Points(dAll);
+  const L = you.day, B = bias.day, k = loveCopy(dRel, dAll, L.animal, B.animal, idol.n);
+  last = {iso, idol, you, bias, pts, k};
 
-  $("rKo").textContent = idol.ko;
-  $("rCap").textContent = `You & ${idol.n}, in Korean`;
-  $("stage").innerHTML = beast(you.year.animal, YOU, "left") + beast(bias.year.animal, BIAS, "right");
-  $("yourYear").textContent = `${you.year.element} ${you.year.animal}`;
-  $("yourYearSub").innerHTML = `<span class="hangul">${you.year.hanja}</span> · born ${fmt(iso)}`;
-  $("biasYearLbl").textContent = `${idol.n}'s year animal`;
-  $("biasYear").textContent = `${bias.year.element} ${bias.year.animal}`;
-  $("biasYearSub").innerHTML = `<span class="hangul">${bias.year.hanja}</span> · born ${fmt(idol.b)}`;
+  $("stage").innerHTML = beast(L.animal, YOU, "left") + beast(B.animal, BIAS, "right");
+  $("yourLove").textContent = L.animal;
+  $("biasLbl").textContent = `${idol.n} · ${one(idol.g)}`;
+  $("biasLove").textContent = B.animal;
 
   if (you.yearAmbiguous) {
     $("altNote").hidden = false;
-    $("altNote").textContent = `You were born near Ipchun (입춘), the day the new zodiac year begins. Your year animal depends on your birth time, and this check uses the ${you.year.animal}. With a different birth time it could be the ${you.yearAlt.animal}. The full reading uses your birth time to decide.`;
+    $("altNote").textContent = `You were born near Ipchun (입춘), the day the new zodiac year begins. Your year animal may depend on your birth time and birthplace. This page uses the ${you.year.animal}. It could also be the ${you.yearAlt.animal}. This doesn't change Question 1. If you give us your birth time and city, the full reading can settle it.`;
   } else $("altNote").hidden = true;
 
-  checks++;
-  // utm_term says which button was tapped: verdict (first screen), cert (locked certificate) or box (offer box).
-  const url = `${SHOP}?utm_source=minicheck&utm_medium=web&utm_campaign=readings-v3&utm_content=${rel.id}`;
-  const go = (t) => `${url}&utm_term=${t}`;
+  // Straight to checkout, with the bias already typed in (tested on the live listing 2026-12-23).
+  // The birth date is never put in the link: the buyer types it at checkout.
+  // utm_content = Question 1 result; utm_term = the button tapped: verdict, cert or box.
+  const utm = `utm_source=minicheck&utm_medium=web&utm_campaign=free-check-v2&utm_content=q1-${dRel.id}`;
+  const biasTxt = `${idol.n}, ${one(idol.g)}`;
+  const FIELD = 'Your bias: their name, and their group or "solo" (for example Jungkook, BTS)';
+  const go = (t) => `${SHOP}?wanted=true&${utm}&utm_term=${t}&${encodeURIComponent(FIELD)}=${encodeURIComponent(biasTxt)}`;
+  const page = `${SHOP}?${utm}&utm_term=page`;
+  const split = "10 pages, usually ready the same day. $5 today, $5 when it arrives. A little less in some countries.";
 
-  $("verdict").innerHTML = `<span class="chip tone-${c.tone}">${esc(c.chip)} <span class="hangul">${c.ko}</span></span>
-    <h2 class="raurus">${esc(c.h)}</h2><p>${esc(c.p)}</p>
-    ${c.k ? `<p class="kquote">Korean folk saying: <span class="hangul">“${c.k}”</span> (${esc(c.ke)})</p>` : ""}
-    <p class="scope">This free check looks at your year animals only. Your score out of 10 is in the full reading. It's paid, 10 pages long, and made for you and ${esc(idol.n)}.</p>
-    <a class="btn vbtn" href="${go("verdict")}" rel="noopener">See the full reading and price</a>
-    <div class="hint">Opens our Gumroad shop, with the price for your country.</div>`;
+  $("verdict").innerHTML = `<div class="pts"><div class="n raurus">${pts}<span>/2</span></div><div><span class="lbl">Question 1 points</span><span class="chip tone-${k.tone}">${esc(k.chip)} <span class="hangul">${k.ko}</span></span></div></div>
+    <h2 class="raurus">${esc(k.h)}</h2><p>${esc(k.p)}</p>
+    <div class="meter" role="img" aria-label="${SOFAR[pts]} out of 10 so far. You need 5.0 to pass. Totals after this Question 1 score run from ${LOW[pts]} to ${BEST[pts]}.">
+      <div class="bar"><div class="can" style="width:${+BEST[pts] * 10}%"></div><div class="now" style="width:${+SOFAR[pts] * 10}%"></div><div class="pass"></div></div>
+      <div class="keys"><span><b>${SOFAR[pts]}</b> so far</span><span><b>5.0</b> to pass</span><span><b>10</b></span></div></div>
+    <p class="next">${pts === 2 ? `Pairs with 2 of 2 here always pass, with a score from <b>5.0 to 10</b>. Questions 2 and 3 decide yours.` : `Pairs with ${pts} of 2 here finish anywhere from <b>${LOW[pts]} to ${BEST[pts]}</b>. Questions 2 and 3 decide where you two land, and it can be a no.`}</p>
+    <a class="btn vbtn" href="${esc(go("verdict"))}" rel="noopener">Get our full score · $10</a>
+    <div class="hint">${split}<br><a href="#shots" id="toShots">See sample pages first</a></div>`;
+  $("toShots").onclick = (e) => { e.preventDefault(); $("shots").scrollIntoView({behavior: calm(), block: "center"}); $("shots").focus({preventScroll: true}); };
 
-  const L = you.day;
-  $("love").style.setProperty("--m", `url(${img(L.animal)})`);
-  $("love").style.setProperty("--c", EL_COLOR[L.element]);
-  $("love").innerHTML = `<div class="mini" style="--m:url(${img(L.animal)});--c:${EL_COLOR[L.element]}"></div>
-    <div><div class="lbl">Your love animal · unlocked</div><div class="big raurus" style="color:${EL_COLOR[L.element]}">${L.element} ${L.animal}</div>
-    <p>The animal of your birth day (<span class="hangul">${L.hanja}</span>) is your love animal. Whether it fits with ${esc(idol.n)}'s love animal is the first thing the full reading checks.</p></div>`;
-
-  const row = (n, lbl, text, r) => `<div class="lrow ${r ? "" : "locked"}"><div class="n">${n}</div><div class="t"><div class="lbl">${lbl}</div><div>${text}</div></div><div class="r">${r || LOCK}</div></div>`;
+  const hid = (n) => `<span class="hid" aria-hidden="true">${"▇".repeat(n)}</span>`;
+  const row = (n, qn, text, r) => `<div class="lrow ${r ? "" : "locked"}"><div class="n">${n}</div><div class="t"><b>${qn}</b><div>${text}</div></div><div class="r ${r ? "got" : ""}">${r || LOCK}</div></div>`;
   $("cert").innerHTML = `<div class="head"><div class="hangul">궁합 결과</div><div class="lbl">Korea's marriage check · Result</div></div>
     <div class="who"><div><div class="hangul" style="color:#c2185b">나</div><div class="lbl">You</div></div><div class="x">×</div>
-      <div><div class="hangul" style="color:#2f4fa8">${idol.ko}</div><div class="lbl">${esc(idol.n)}</div></div></div>
+      <div><div class="hangul" style="color:#2f4fa8">${idol.ko}</div><div class="lbl">${esc(idol.n)} · ${esc(one(idol.g))}</div></div></div>
     <div class="ledger">
-      ${row(1, "Love animals", `Your ${L.animal} and ${esc(idol.n)}'s ▇▇▇▇▇`)}
-      ${row(2, "Day elements", "▇▇▇▇ and ▇▇▇▇▇ ▇▇▇▇")}
-      ${row(3, "Families", "▇▇▇ ▇▇▇▇▇▇▇ ▇▇▇ ▇▇▇▇▇")}
-      ${row("+", "Bonus · five elements", "▇▇▇ ▇▇▇▇▇▇▇ ▇▇▇▇▇ ▇▇▇")}
+      ${row(1, "Would you fall for each other?", `Your ${L.animal} and ${esc(idol.n)}'s ${B.animal}: ${k.row}`, `${pts}<span>/2</span>`)}
+      ${row(2, "Would living together work?", `You're ${L.element}: ${EL_LINE[L.element]}. ${esc(idol.n)} is ${hid(4)}`)}
+      ${row(3, "Would you get through the fights and last?", `Your families: ${hid(9)}`)}
     </div>
-    <div class="res"><div><div class="lbl" style="color:#5e6080">Your score</div><div class="score raurus">?.?<span>/10</span></div><span class="taphint">Tap to get your full score</span></div>
+    <div class="res"><div><div class="lbl" style="color:#5e6080">Your score</div><div class="score raurus">?.?<span>/10</span></div><a class="taphint" href="${esc(go("cert"))}" rel="noopener">Get your full score</a></div>
       <div class="stamp"><span class="hangul">합격?</span><b>PASSED?</b></div></div>
-    <div class="foot">Unofficial fan check, for fun. An imagined pairing, not a claim about ${esc(idol.n)}'s real life.</div>`;
-
-  const cert = $("cert");
-  cert.classList.add("tap"); cert.setAttribute("role", "link"); cert.tabIndex = 0;
-  cert.onclick = () => { location.href = go("cert"); };
-  cert.onkeydown = (e) => { if (e.key === "Enter") location.href = go("cert"); };
-
-  // From the second check on, the offer moves to the top of the result so it is seen first.
-  const cta = $("cta");
-  if (checks >= 2) $("result").prepend(cta); else $("result").querySelector(".actions").before(cta);
-  cta.innerHTML = `${checks >= 2 ? `<p class="lead">Checked a few idols? Get your full score with one of them.</p>` : ""}<div class="lbl">The paid full reading</div>
-    <h2 class="raurus">See if you'd pass with ${esc(obj(idol))}</h2>
+    <div class="foot">Gunghap has no official score, so this one is KTF's own. We use three pillars, because ${esc(idol.n)}'s birth time isn't public. Unofficial fan check, for fun. An imagined pairing, not a claim about ${esc(idol.n)}'s real life.</div>`;
+  $("cta").innerHTML = `<div class="lbl">The full reading · $10</div>
+    <h2 class="raurus">${pts === 2 ? `You'd pass with ${esc(obj(idol))}. See your score` : `See if you'd pass with ${esc(obj(idol))}`}</h2>
     <ul>
-      <li><span>A 10-page reading built from your full birth date and ${esc(idol.n)}'s</span></li>
-      <li><span>Your score out of 10, with the reason for every point</span></li>
-      <li><span>Your love animals, day elements, five elements and families, in plain words</span></li>
+      <li><span>Questions 2 and 3, and your score out of 10, with the reason for every point</span></li>
+      <li><span>10 pages built from your full birth date and ${esc(idol.n)}'s</span></li>
       <li><span>A stamped certificate, a phone wallpaper and two Stories cards</span></li>
       <li><span>Usually ready the same day, always within 48 hours</span></li>
     </ul>
-    <div class="cost"><b>$10</b>, or a little less in some countries. You pay half now and half when we send your reading.</div>
-    <a class="btn" href="${go("box")}" rel="noopener">Get my full reading</a>
-    <div class="hint">Checkout asks again. Type your birth date as <b>${fmtLong(iso)}</b> and your bias as <b>${esc(idol.n)}${idol.g === "actress" ? "" : `, ${esc(idol.g)}`}</b>.</div>`;
+    <a class="btn" href="${esc(go("box"))}" rel="noopener">Get our full score · $10</a>
+    <div class="hint">${split}</div>
+    <div class="hint">${esc(biasTxt)} is already filled in at checkout. Type your birth date as <b>${fmtLong(iso)}</b>.</div>
+    <a class="shoplink" href="${esc(page)}" rel="noopener">See the shop page and ratings first</a>`;
+
+  $("yr").innerHTML = `<div class="duo"><i style="--m:url(${img(you.year.animal)});--c:${YOU}"></i><div>You<b>${you.year.element} ${you.year.animal}</b></div>
+      <i style="--m:url(${img(bias.year.animal)});--c:${BIAS}"></i><div>${esc(idol.n)}<b>${bias.year.element} ${bias.year.animal}</b></div></div>
+    <span class="chip tone-${c.tone}">${esc(c.chip)} <span class="hangul">${c.ko}</span></span>
+    <h3 class="raurus">${esc(c.h)}</h3><p>${esc(c.p)}</p>${c.k ? `<p style="margin-top:8px;color:var(--quiet)">Korean folk saying: <span class="hangul">“${c.k}”</span> (${esc(c.ke)})</p>` : ""}`;
 
   const harmony = new Set(E.harmonyBranches(you.year.branch));
   // At most 10 chips, the bias's own group first, so the offer above isn't buried under a wall of names.
   const drawn = IDOLS.filter((i) => i.id !== idol.id && harmony.has(E.chart(i.b, i.u == null ? 9 : i.u).year.branch))
     .sort((a, b) => (b.g === idol.g) - (a.g === idol.g)).slice(0, 10);
-  $("drawn").innerHTML = drawn.length ? `<div class="sec-h"><span class="lbl">Idols your ${esc(you.year.animal)} is drawn to</span><span class="lbl">${drawn.length}</span></div>
+  $("drawn").innerHTML = drawn.length ? `<div class="sec-h"><span class="lbl">Idols your year animal is drawn to</span><span class="lbl">${drawn.length}</span></div>
     <p>Their year animals make a harmony pair or a harmony group with yours. Tap a name to check them too.</p>
     <div class="chips">${drawn.map((i) => `<button type="button" class="ichip" data-id="${i.id}">${esc(i.n)} <span class="hangul">${i.ko}</span> <small>${esc(i.g === "actress" ? "actor" : i.g)}</small></button>`).join("")}</div>` : "";
 
   $("result").classList.add("on");
-  requestAnimationFrame(() => $("result").scrollIntoView({behavior: "smooth", block: "start"}));
+  requestAnimationFrame(() => $("result").scrollIntoView({behavior: calm(), block: "start"}));
   // One anonymous page view per finished check (Cloudflare counts route changes). The path is fixed and
   // only the bias id rides along; the birth date never goes into the URL, query, hash or history state.
   // The beacon skips a route change to the same URL, so a repeat check of the same bias gets a counter.
   const to = `/result?bias=${idol.id}`;
-  history.pushState(null, "", location.pathname + location.search === to ? `${to}&again=${++again}` : to);
+  route(location.pathname + location.search === to ? `${to}&again=${++again}` : to);
 }
-let again = 0, checks = 0, teen = 0;
+let again = 0, teen = 0;
 $("drawn").addEventListener("click", (e) => {
   const b = e.target.closest(".ichip"); if (!b || !last) return;
-  $("bias").value = b.dataset.id; $("bias").dispatchEvent(new Event("change"));
+  choose(b.dataset.id);
   run(last.iso, byId[b.dataset.id]);
 });
 $("again").addEventListener("click", () => {
-  $("form").scrollIntoView({behavior: "smooth", block: "center"});
-  setTimeout(() => $("bias").focus(), 400);
+  $("form").scrollIntoView({behavior: calm(), block: "center"});
+  reopen(false); setTimeout(() => $("biasQ").focus({preventScroll: true}), 400);
 });
 
 // ---------- share card (1080 x 1920) ----------
@@ -518,7 +690,7 @@ function wrap(x, text, maxW) {
   if (line) lines.push(line); return lines;
 }
 async function card() {
-  const {you, bias, idol, c} = last;
+  const {you, bias, idol, k: c, pts} = last;
   await Promise.all(["800 40px Raurus", "900 20px Blitarian", "600 20px Blitarian", "500 20px Inter"].map((f) => document.fonts.load(f).catch(() => {})));
   const W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
   const x = cv.getContext("2d");
@@ -526,14 +698,11 @@ async function card() {
   x.fillStyle = g; x.fillRect(0, 0, W, H);
   const blob = (cx, cy, r, col) => { const gr = x.createRadialGradient(cx, cy, 0, cx, cy, r); gr.addColorStop(0, col); gr.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = gr; x.fillRect(0, 0, W, H); };
   blob(200, 0, 1000, "rgba(90,20,96,.85)"); blob(1080, 560, 800, "rgba(15,35,80,.9)");
-  x.globalAlpha = .12; x.strokeStyle = "#a0b4ff"; x.lineWidth = 2;
-  for (let i = -20; i < 40; i++) { x.beginPath(); x.moveTo(i * 60, 0); x.lineTo(i * 60 - 440, H); x.stroke(); }
-  x.globalAlpha = 1;
   const HG = '"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
   const neon = (txt, px, py, font, col, align = "left", blur = 26) => { x.font = font; x.textAlign = align; x.shadowColor = col; x.shadowBlur = blur; x.fillStyle = "#fff"; x.fillText(txt, px, py); x.shadowBlur = blur / 2.5; x.fillText(txt, px, py); x.shadowBlur = 0; };
   x.textBaseline = "alphabetic";
   x.font = "900 30px Blitarian"; x.fillStyle = "#fff"; x.textAlign = "left"; x.fillText("KTF READINGS", 80, 118);
-  x.font = "600 26px Blitarian"; x.fillStyle = "rgba(255,255,255,.7)"; x.textAlign = "right"; x.fillText("띠궁합 · YEAR ANIMALS", W - 80, 118);
+  x.font = "600 26px Blitarian"; x.fillStyle = "rgba(255,255,255,.7)"; x.textAlign = "right"; x.fillText("궁합 · LOVE ANIMALS", W - 80, 118);
   const koSize = Math.min(150, Math.floor(820 / ([...idol.ko].length + 2.4)));
   x.font = `700 ${koSize}px ${HG}`;
   const meW = x.measureText("나").width, biW = x.measureText(idol.ko).width, gap = 90;
@@ -543,24 +712,24 @@ async function card() {
   neon(idol.ko, sx + meW + gap, 330, `700 ${koSize}px ${HG}`, BIAS);
   x.font = "600 26px Blitarian"; x.fillStyle = "rgba(255,255,255,.7)"; x.textAlign = "center"; x.fillText(`ME & ${idol.n.toUpperCase()}, IN KOREAN`, W / 2, 392);
   const aW = 470, aH = 520, aY = 470;
-  const youFlip = !FACES_RIGHT.has(you.year.animal), biasFlip = FACES_RIGHT.has(bias.year.animal);
-  const [A, B] = await Promise.all([dyed(you.year.animal, YOU, aW, aH, youFlip), dyed(bias.year.animal, BIAS, aW, aH, biasFlip)]);
+  const youFlip = !FACES_RIGHT.has(you.day.animal), biasFlip = FACES_RIGHT.has(bias.day.animal);
+  const [A, B] = await Promise.all([dyed(you.day.animal, YOU, aW, aH, youFlip), dyed(bias.day.animal, BIAS, aW, aH, biasFlip)]);
   for (const [cvs, px, col] of [[A, 50, YOU], [B, W - 50 - aW, BIAS]]) {
-    x.save(); x.globalAlpha = .15; x.translate(px, aY + aH * 2 + 10); x.scale(1, -1); x.drawImage(cvs, 0, 0); x.restore();
     x.save(); x.shadowColor = col; x.shadowBlur = 40; x.drawImage(cvs, px, aY); x.restore();
   }
-  x.textAlign = "left"; x.font = "600 24px Blitarian"; x.fillStyle = "rgba(255,255,255,.7)"; x.fillText("MY YEAR ANIMAL", 80, 1080);
-  x.font = "800 58px Raurus"; x.fillStyle = YOU; x.fillText(`${you.year.element} ${you.year.animal}`.toUpperCase(), 80, 1140);
+  x.textAlign = "left"; x.font = "600 24px Blitarian"; x.fillStyle = "rgba(255,255,255,.7)"; x.fillText("MY LOVE ANIMAL", 80, 1080);
+  x.font = "800 58px Raurus"; x.fillStyle = YOU; x.fillText(you.day.animal.toUpperCase(), 80, 1140);
   x.textAlign = "right"; x.font = "600 24px Blitarian"; x.fillStyle = "rgba(255,255,255,.7)"; x.fillText(`${idol.n.toUpperCase()}'S`, W - 80, 1080);
-  x.font = "800 58px Raurus"; x.fillStyle = BIAS; x.fillText(`${bias.year.element} ${bias.year.animal}`.toUpperCase(), W - 80, 1140);
+  x.font = "800 58px Raurus"; x.fillStyle = BIAS; x.fillText(bias.day.animal.toUpperCase(), W - 80, 1140);
   const toneCol = {good: "#7ff0bf", mid: "#ffd27a", tense: "#ff9a8a", open: "#cfd6ff"}[c.tone];
-  x.font = "800 44px Raurus"; const chipTxt = c.chip.toUpperCase();
+  x.font = "800 44px Raurus"; const chipTxt = `${pts}/2 · ${c.chip.toUpperCase()}`;
   x.font = "800 44px Raurus"; const cw = x.measureText(chipTxt).width; x.font = `700 36px ${HG}`; const kw = x.measureText(c.ko).width;
-  const chipW = cw + kw + 70, cx0 = (W - chipW) / 2, cy0 = 1220;
+  const chipW = cw + kw + 70, cx0 = (W - chipW) / 2, cy0 = 1226;
   x.strokeStyle = toneCol; x.lineWidth = 3; x.fillStyle = "rgba(255,255,255,.07)";
   x.beginPath(); x.roundRect ? x.roundRect(cx0, cy0, chipW, 78, 14) : x.rect(cx0, cy0, chipW, 78); x.fill(); x.stroke();
   x.textAlign = "left"; x.fillStyle = toneCol; x.font = "800 44px Raurus"; x.fillText(chipTxt, cx0 + 26, cy0 + 56);
   x.font = `700 36px ${HG}`; x.fillText(c.ko, cx0 + 26 + cw + 18, cy0 + 54);
+  x.textAlign = "center"; x.font = "600 26px Blitarian"; x.fillStyle = "rgba(255,255,255,.75)"; x.fillText("WOULD WE FALL FOR EACH OTHER?", W / 2, 1200);
   x.textAlign = "center"; x.font = "800 74px Raurus"; x.fillStyle = "#fff";
   wrap(x, c.h.toUpperCase(), 920).slice(0, 2).forEach((l, i) => x.fillText(l, W / 2, 1390 + i * 76));
   const bx = 110, by = 1530, bw = W - 220, bh = 200;
@@ -589,12 +758,21 @@ $("save").addEventListener("click", async () => {
     if (navigator.canShare && navigator.canShare({files: [file]})) {
       try { await navigator.share({files: [file], title: "My gunghap check"}); return; } catch (e) { if (e.name === "AbortError") return; }
     }
-    $("ovImg").src = URL.createObjectURL(blob); $("ov").classList.add("on");
+    $("ovImg").alt = "Your gunghap result card"; $("ovImg").src = URL.createObjectURL(blob); openOv("Press and hold the card to save it, then share it to your Story.");
   } catch (e) { console.error(e); alert("Sorry, this browser couldn't make the card. You can take a screenshot instead."); }
   finally { btn.classList.remove("busy"); btn.textContent = "Save my card"; }
 });
-$("ovClose").addEventListener("click", () => $("ov").classList.remove("on"));
-$("ov").addEventListener("click", (e) => { if (e.target === $("ov")) $("ov").classList.remove("on"); });
+let ovBack = null;
+function openOv(text) {
+  ovBack = document.activeElement; $("ovTxt").textContent = text; $("ovPan").classList.remove("zoom");
+  $("ov").classList.add("on"); document.querySelector(".wrap").inert = true; $("ovClose").focus();
+}
+function closeOv() { $("ov").classList.remove("on"); document.querySelector(".wrap").inert = false; if (ovBack) ovBack.focus({preventScroll: true}); }
+$("ovClose").addEventListener("click", closeOv);
+$("ov").addEventListener("click", (e) => { if (e.target === $("ov")) closeOv(); });
+$("ovImg").addEventListener("click", () => { if ($("ovImg").src.includes("samples/")) $("ovPan").classList.toggle("zoom"); });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && $("ov").classList.contains("on")) closeOv(); });
+$("go").disabled = false;
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "35e7b229282144df9530abd9c08168a9"}'></script><!-- End Cloudflare Web Analytics -->
