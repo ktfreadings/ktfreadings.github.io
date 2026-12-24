@@ -340,7 +340,7 @@ footer .priv{display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;c
     <ol>
       <li><div><b>Your birth date becomes pillars</b>Year, month and day each give you an animal and an element. Your year animal is the one most people know.</div></li>
       <li><div><b>Your birth day is your love pillar</b>The animal of your birth day is your love animal. Gunghap reads it first when it checks a couple.</div></li>
-      <li><div><b>Three questions, one score</b>Would you fall for each other? Would living together work? Would you get through the fights and last? The full reading answers all three, gives you a score out of 10 and shows the reason for every point. Your five elements (wood, fire, earth, metal and water) come as a bonus.</div></li>
+      <li><div><b>Three questions, one score</b>Would you fall for each other? Would living together work? Do your family animals get along? The full reading answers all three, gives you a score out of 10 and shows the reason for every point. Your five elements (wood, fire, earth, metal and water) come as a bonus.</div></li>
     </ol>
   </section>
 
@@ -621,7 +621,7 @@ function run(iso, idol) {
     <div class="ledger">
       ${row(1, "Would you fall for each other?", `Your ${L.animal} and ${esc(idol.n)}'s ${B.animal}: ${k.row}`, `${pts}<span>/2</span>`)}
       ${row(2, "Would living together work?", `You're ${L.element}: ${EL_LINE[L.element]}. ${esc(idol.n)} is ${hid(4)}`)}
-      ${row(3, "Would you get through the fights and last?", `Your families: ${hid(9)}`)}
+      ${row(3, "Do your family animals get along?", `Your families: ${hid(9)}`)}
     </div>
     <div class="res"><div><div class="lbl" style="color:#5e6080">Your score</div><div class="score raurus">?.?<span>/10</span></div><a class="taphint" href="${esc(go("cert"))}" rel="noopener">Get your full score</a></div>
       <div class="stamp"><span class="hangul">합격?</span><b>PASSED?</b></div></div>
