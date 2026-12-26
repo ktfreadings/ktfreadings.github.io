@@ -663,8 +663,7 @@ function run(iso, idol) {
 let again = 0, teen = 0;
 $("drawn").addEventListener("click", (e) => {
   const b = e.target.closest(".ichip"); if (!b || !last) return;
-  choose(b.dataset.id);
-  run(last.iso, byId[b.dataset.id]);
+  choose(b.dataset.id); $("go").click(); // choosing clears the old result, so the form runs the whole check again
 });
 $("again").addEventListener("click", () => {
   $("form").scrollIntoView({behavior: calm(), block: "center"});
