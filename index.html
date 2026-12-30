@@ -479,7 +479,24 @@ const route = (to) => { try { history.pushState(null, "", to); } catch (e) {} };
 const q = new URLSearchParams(location.search);
 if (byId[q.get("bias")]) choose(q.get("bias"));
 // Back and forward: show the bias in the address and no result, so the page and the address always agree.
-addEventListener("popstate", () => { const id = new URLSearchParams(location.search).get("bias"); if (byId[id]) choose(id); else reopen(false); });
+// Going back from checkout keeps the result on screen.
+let tapped = 0;
+addEventListener("popstate", () => { const id = new URLSearchParams(location.search).get("bias"); const kept = tapped && last && last.idol.id === id; tapped = 0; if (kept) return; if (byId[id]) choose(id); else reopen(false); });
+// Tap counter: one anonymous page view on a fixed path, named after the button (utm_term): /buy-... opens
+// checkout, /shop-... opens the shop page. The birth date is never in it. Leaving at once can cancel the count, so
+// the link opens when the count is sent, or after 0.6 s at most. No counter (blocked) means no wait.
+let taps = 0, leaving = false;
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href*="ktfreadings.gumroad.com"]'); if (!a || e.defaultPrevented) return;
+  const u = new URL(a.href).searchParams;
+  route(`/${u.has("wanted") ? "buy" : "shop"}-${u.get("utm_term") || "footer"}?${last ? `bias=${last.idol.id}&` : ""}n=${++taps}`);
+  tapped = 1;
+  if (!window.__cfBeacon || !window.PerformanceObserver || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); if (leaving) return; leaving = true;
+  let seen; const open = () => { if (!leaving) return; leaving = false; if (seen) seen.disconnect(); clearTimeout(t); location.href = a.href; };
+  const t = setTimeout(open, 600);
+  try { seen = new PerformanceObserver((l) => { if (l.getEntries().some((x) => x.name.includes("/cdn-cgi/rum"))) open(); }); seen.observe({entryTypes: ["resource"]}); } catch (x) {}
+});
 try { localStorage.removeItem("ktf-mc"); const s = JSON.parse(sessionStorage.getItem("ktf-mc") || "null"); if (s) { $("d").value = s.d; $("m").value = s.m; $("y").value = s.y; } } catch (e) {}
 
 function validDate(y, m, d) { const t = new Date(Date.UTC(y, m - 1, d)); return t.getUTCMonth() === m - 1 && t.getUTCDate() === d; }
